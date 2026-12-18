@@ -82,5 +82,7 @@ and version comment updated together), the Dockerfile base images and the docker
 `dependabot-auto-merge.yml` enables squash auto-merge only for `semver-patch` updates; GitHub merges them once the
 `Maven Compile and Verify` check passes, which `develop`'s branch protection requires (admins can still push
 directly). That is why `build-develop.yml` also runs on PRs into `develop`, without `paths-ignore`. Minor and major
-updates stay open for review. CI does not build the Docker image, so a Dockerfile/compose patch bump is merged
+updates stay open for review. The merge runs with `AUTOMERGE_TOKEN`, a PAT stored as a *Dependabot* secret (needs
+Contents, Pull requests and Workflows write on this repo): with `GITHUB_TOKEN` the resulting push to `develop` would not
+trigger `build-develop.yml`. CI does not build the Docker image, so a Dockerfile/compose patch bump is merged
 without being exercised.
