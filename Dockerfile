@@ -1,4 +1,4 @@
-FROM maven:3.8.6-eclipse-temurin-17-alpine AS build
+FROM maven:3.10.2-eclipse-temurin-27-alpine AS build
 
 WORKDIR /depliants-manager-app
 
